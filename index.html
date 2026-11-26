@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adventure Holidays | Boutique Luxury Travel &amp; Expeditions — Solang Valley, Manali</title>
+
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Theme Configuration (must be defined before utilities are generated) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#FAF8F5',
+                        ivory: '#F3EFEA',
+                        alpine: '#1E293B',
+                        slateMuted: '#475569',
+                        gold: {
+                            DEFAULT: '#C5A059',
+                            light: '#D9BC82',
+                            dark: '#A6823E',
+                            subtle: '#F5EFE2'
+                        }
+                    },
+                    fontFamily: {
+                    serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                    sans: ['"Jost"', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(30, 41, 59, 0.08)',
+                        'gold': '0 10px 25px -5px rgba(197, 160, 89, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased selection:bg-gold selection:text-white">
+
+    <!-- =====================================================================
+         1. STICKY NAVIGATION HEADER
+         ===================================================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 bg-alabaster/85 backdrop-blur-md border-b border-gold/20 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+               <a href="#" class="flex items-center space-x-3 group">
+    <img src="ahlogo.png"
+         alt="Adventure Holidays logo"
+         class="h-12 w-12 rounded-full object-cover ring-2 ring-gold/40 shadow-md group-hover:scale-105 transition-transform">
+    <div>
+        <span class="font-serif-display text-xl sm:text-2xl font-bold tracking-tight text-alpine block leading-none">Adventure Holidays</span>
+        <span class="text-[10px] uppercase tracking-[0.22em] text-gold-dark font-semibold block mt-1">Solang Valley • Manali</span>
+    </div>
+</a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-alpine/85">
+                    <a href="#packages" class="hover:text-gold-dark transition-colors py-2">Tour Packages</a>
+                    <a href="#taxi" class="hover:text-gold-dark transition-colors py-2">Taxi &amp; Transfers</a>
+                    <a href="#adventures" class="hover:text-gold-dark transition-colors py-2">Adventure Sports</a>
+                    <button onclick="toggleChat(true)" class="inline-flex items-center space-x-2 text-alpine hover:text-gold-dark transition-colors py-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>Live Concierge</span>
+                    </button>
+                </nav>
+
+                <!-- Quick Book & Mobile Menu Button -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="openBookingModal({ category: 'Custom Inquiry', title: 'Bespoke Manali &amp; Solang Itinerary', price: 'Custom Quote', details: 'Tailored luxury stay, transfers &amp; activities' })"
+                            class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-xl bg-alpine text-alabaster text-sm font-medium hover:bg-gold hover:text-alpine transition-all shadow-sm">
+                        <span>Instant Booking</span>
+                        <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                    </button>
+
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl border border-alpine/15 text-alpine hover:bg-ivory">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-alabaster border-b border-gold/20 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+            <a href="#packages" class="block px-3 py-2.5 rounded-lg text-base font-medium text-alpine hover:bg-ivory">Tour Packages</a>
+            <a href="#taxi" class="block px-3 py-2.5 rounded-lg text-base font-medium text-alpine hover:bg-ivory">Taxi Services &amp; Estimator</a>
+            <a href="#adventures" class="block px-3 py-2.5 rounded-lg text-base font-medium text-alpine hover:bg-ivory">Adventure Activities</a>
+            <button onclick="toggleChat(true); document.getElementById('mobile-menu').classList.add('hidden')" class="w-full text-left px-3 py-2.5 rounded-lg text-base font-medium text-gold-dark hover:bg-ivory flex items-center">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 mr-2"></span> Live Concierge Desk
+            </button>
+            <div class="pt-2">
+                <button onclick="openBookingModal({ category: 'Custom Inquiry', title: 'Bespoke Manali &amp; Solang Itinerary', price: 'Custom Quote', details: 'Tailored luxury stay, transfers &amp; activities' })"
+                        class="w-full py-3 rounded-xl bg-alpine text-alabaster font-medium text-center">
+                    Book Your Experience
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         HERO SECTION (SOLANG VALLEY & MANALI SHOWCASE)
+         ===================================================================== -->
+    <section class="relative pt-20 min-h-[88vh] flex items-center overflow-hidden">
+        <!-- High-Resolution Scenic Alpine Background with Reliable Fallback -->
+        <div class="absolute inset-0 z-0">
+            <img src="manali.jpg"
+                 onerror="this.src='https://placehold.co/1920x1080/1E293B/FAF8F5?text=Solang+Valley+%26+Manali+Himalayas'"
+                 alt="Snow-capped peaks of Solang Valley, Manali"
+                 class="w-full h-full object-cover object-center scale-100 blur-sm transform transition-transform duration-1000"
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 w-full">
+            <div class="max-w-3xl">
+                <!-- Location Pill -->
+                <div class="inline-flex items-center space-x- px-4 py-1.5 rounded-full bg-alabaster/90 backdrop-blur-md border border-gold/40 text-alpine text-xs font-semibold tracking-wider uppercase mb-6 shadow-sm">
+                    <i class="fa-solid fa-location-dot text-gold-dark"></i>
+                    <span>Solang Valley • Manali • Himachal Pradesh (8,400 ft)</span>
+                </div>
+
+                <h1 class="font-serif-display text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-[1.12] drop-shadow-sm">
+                    Curated Himalayan Luxury &amp; Alpine Expeditions
+                </h1>
+
+                <p class="mt-6 text-base sm:text-lg text-alabaster/95 max-w-2xl leading-relaxed font-normal drop-shadow">
+                    From private chauffeur-driven mountain transfers and boutique valley retreats to high-altitude tandem paragliding in Solang—plan and confirm every detail in real time with our local Manali desk.
+                </p>
+
+                <!-- Quick-Jump CTAs -->
+                <div class="mt-9 flex flex-wrap gap-4">
+                    <a href="#packages" class="px-7 py-3.5 rounded-xl bg-gold text-alpine font-semibold text-sm sm:text-base hover:bg-gold-light transition-all shadow-gold inline-flex items-center">
+                        <span>Explore Tour Packages</span>
+                        <i class="fa-solid fa-compass ml-2.5"></i>
+                    </a>
+                    <a href="#taxi" class="px-7 py-3.5 rounded-xl bg-alabaster/95 text-alpine font-semibold text-sm sm:text-base hover:bg-white transition-all shadow-md inline-flex items-center">
+                        <i class="fa-solid fa-car-side text-gold-dark mr-2.5"></i>
+                        <span>Instant Taxi Fare</span>
+                    </a>
+                    <button onclick="toggleChat(true)" class="px-6 py-3.5 rounded-xl bg-alpine/85 backdrop-blur-md border border-gold/50 text-alabaster font-medium text-sm sm:text-base hover:bg-alpine transition-all inline-flex items-center">
+                        <i class="fa-regular fa-comments text-gold mr-2.5"></i>
+                        <span>Chat &amp; Book Live</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Valley Telemetry Strip -->
+            <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl">
+                <div class="bg-alabaster/95 backdrop-blur-md p-4 rounded-2xl border border-gold/25 shadow-soft">
+                    <div class="text-xs text-slateMuted font-medium uppercase tracking-wider">Solang Weather</div>
+                    <div class="mt-1 flex items-center justify-between">
+                        <span class="font-serif-display text-xl font-bold text-alpine">6°C • Crisp Sun</span>
+                        <i class="fa-solid fa-sun text-gold text-lg"></i>
+                    </div>
+                </div>
+                <div class="bg-alabaster/95 backdrop-blur-md p-4 rounded-2xl border border-gold/25 shadow-soft">
+                    <div class="text-xs text-slateMuted font-medium uppercase tracking-wider">Atal Tunnel &amp; Sissu</div>
+                    <div class="mt-1 flex items-center justify-between">
+                        <span class="font-serif-display text-xl font-bold text-emerald-700">Open • Clear</span>
+                        <i class="fa-solid fa-road text-emerald-600 text-lg"></i>
+                    </div>
+                </div>
+                <div class="bg-alabaster/95 backdrop-blur-md p-4 rounded-2xl border border-gold/25 shadow-soft">
+                    <div class="text-xs text-slateMuted font-medium uppercase tracking-wider">Paragliding Status</div>
+                    <div class="mt-1 flex items-center justify-between">
+                        <span class="font-serif-display text-xl font-bold text-alpine">Flyable (8k ft)</span>
+                        <i class="fa-solid fa-wind text-gold-dark text-lg"></i>
+                    </div>
+                </div>
+                <div class="bg-alabaster/95 backdrop-blur-md p-4 rounded-2xl border border-gold/25 shadow-soft">
+                    <div class="text-xs text-slateMuted font-medium uppercase tracking-wider">Fleet Dispatch</div>
+                    <div class="mt-1 flex items-center justify-between">
+                        <span class="font-serif-display text-xl font-bold text-alpine">15 Min Pickup</span>
+                        <i class="fa-solid fa-bolt text-gold text-lg"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         2. TOUR PACKAGES SHOWCASE
+         ===================================================================== -->
+    <section id="packages" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark">Signature Itineraries</span>
+                <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-alpine mt-2">Curated Himalayan Tour Packages</h2>
+                <p class="text-slateMuted mt-3 max-w-2xl text-sm sm:text-base">
+                    Thoughtfully paced private journeys featuring boutique mountain stays, verified local captains, and seamless permits.
+                </p>
+            </div>
+
+            <!-- Package Filter Pills -->
+            <div class="flex flex-wrap gap-2" id="package-filters">
+                <button data-filter="all" class="pkg-filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-alpine text-alabaster transition-all">All Journeys</button>
+                <button data-filter="luxury" class="pkg-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-ivory text-alpine hover:bg-gold/20 transition-all">Luxury &amp; Honeymoon</button>
+                <button data-filter="expedition" class="pkg-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-ivory text-alpine hover:bg-gold/20 transition-all">High-Altitude Circuit</button>
+                <button data-filter="trek" class="pkg-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-ivory text-alpine hover:bg-gold/20 transition-all">Valley &amp; Treks</button>
+            </div>
+        </div>
+
+        <!-- Packages Grid (Populated via JS for clean state & filtering) -->
+        <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7"></div>
+    </section>
+
+    <!-- =====================================================================
+         3. DYNAMIC TAXI SERVICES & INSTANT FARE ESTIMATOR
+         ===================================================================== -->
+    <section id="taxi" class="py-20 sm:py-28 bg-ivory/80 border-y border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark">Chauffeur-Driven Mountain Fleet</span>
+                <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-alpine mt-2">Himachal Taxi Services &amp; Instant Fare Estimator</h2>
+                <p class="text-slateMuted mt-3 text-sm sm:text-base">
+                    Transparent all-inclusive hill tariffs with seasoned Himachal mountain drivers, winter snow-chain readiness, and zero hidden tolls.
+                </p>
+            </div>
+
+            <div class="bg-alabaster rounded-3xl shadow-soft border border-gold/25 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <!-- Left Configuration Panel -->
+                <div class="lg:col-span-7 p-6 sm:p-10 space-y-6">
+                    <div class="flex items-center justify-between border-b border-alpine/10 pb-4">
+                        <h3 class="font-serif-display text-2xl font-semibold text-alpine">Configure Your Transfer</h3>
+                        <span class="text-xs font-medium px-3 py-1 rounded-full bg-gold-subtle text-gold-dark border border-gold/30">Live Tariff Calculator</span>
+                    </div>
+
+                    <!-- Route Selection -->
+                    <div>
+                        <label for="taxi-route" class="block text-xs font-bold uppercase tracking-wider text-alpine mb-2">Select Route / Sector</label>
+                        <div class="relative">
+                            <select id="taxi-route" class="w-full appearance-none rounded-xl border border-alpine/20 bg-white px-4 py-3.5 pr-10 text-sm font-medium text-alpine focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20">
+                                <option value="bhuntar_manali">Bhuntar Airport (KUU) ↔ Manali / Solang Valley (52 km)</option>
+                                <option value="chandigarh_manali">Chandigarh Airport / Railway Station ↔ Manali (310 km)</option>
+                                <option value="manali_atal_sissu">Manali → Solang → Atal Tunnel → Sissu Valley (95 km)</option>
+                                <option value="manali_rohtang">Manali → Gulaba → Rohtang Pass Snow Point (Permit Incl.)</option>
+                                <option value="manali_local">Manali &amp; Solang Full-Day Local Sightseeing (8 Hrs / 80 km)</option>
+                                <option value="manali_kasol">Manali ↔ Kullu → Kasol &amp; Manikaran Sahib (165 km)</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-slateMuted pointer-events-none text-xs"></i>
+                        </div>
+                    </div>
+
+                    <!-- Vehicle Type Selection Cards -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-alpine mb-2">Choose Fleet Category</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="vehicle-selector">
+                            <button type="button" data-vehicle="sedan" class="vehicle-card active text-left p-4 rounded-2xl border-2 border-gold bg-gold-subtle/50 transition-all">
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <i class="fa-solid fa-car text-gold-dark text-lg"></i>
+                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-white text-alpine">4 Pax</span>
+                                </div>
+                                <div class="font-semibold text-sm text-alpine">Sedan / Dzire</div>
+                                <div class="text-xs text-slateMuted mt-0.5">2 Bags • Comfort AC</div>
+                            </button>
+
+                            <button type="button" data-vehicle="suv" class="vehicle-card text-left p-4 rounded-2xl border border-alpine/15 bg-white hover:border-gold/60 transition-all">
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <i class="fa-solid fa-truck-monster text-alpine text-lg"></i>
+                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-ivory text-alpine">6–7 Pax</span>
+                                </div>
+                                <div class="font-semibold text-sm text-alpine">Innova Crysta</div>
+                                <div class="text-xs text-slateMuted mt-0.5">4 Bags • Captain Seats</div>
+                            </button>
+
+                            <button type="button" data-vehicle="tempo" class="vehicle-card text-left p-4 rounded-2xl border border-alpine/15 bg-white hover:border-gold/60 transition-all">
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <i class="fa-solid fa-van-shuttle text-alpine text-lg"></i>
+                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-ivory text-alpine">12–17 Pax</span>
+                                </div>
+                                <div class="font-semibold text-sm text-alpine">Force Urbania / Tempo</div>
+                                <div class="text-xs text-slateMuted mt-0.5">10 Bags • Pushback Luxury</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Trip Type & Travel Date -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-alpine mb-2">Trip Type</label>
+                            <div class="grid grid-cols-2 gap-2 p-1 bg-ivory rounded-xl border border-alpine/10">
+                                <button type="button" id="trip-oneway" class="trip-type-btn py-2.5 rounded-lg text-xs font-semibold bg-alpine text-alabaster shadow-sm transition-all">One-Way Drop</button>
+                                <button type="button" id="trip-round" class="trip-type-btn py-2.5 rounded-lg text-xs font-semibold text-alpine hover:bg-white/60 transition-all">Round Trip</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="taxi-date" class="block text-xs font-bold uppercase tracking-wider text-alpine mb-2">Pickup Date</label>
+                            <input type="date" id="taxi-date" class="w-full rounded-xl border border-alpine/20 bg-white px-4 py-2.5 text-sm font-medium text-alpine focus:border-gold focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Live Quote & Instant Booking Summary -->
+                <div class="lg:col-span-5 bg-alpine text-alabaster p-6 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-gold/10 blur-2xl pointer-events-none"></div>
+
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">Instant Fare Estimate</span>
+                            <span class="inline-flex items-center text-xs text-emerald-400">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5"></span> Fleet Available
+                            </span>
+                        </div>
+
+                        <div class="mt-6">
+                            <div class="text-xs text-alabaster/70">All-Inclusive Estimated Total</div>
+                            <div class="flex items-baseline space-x-2 mt-1">
+                                <span id="taxi-fare-display" class="font-serif-display text-4xl sm:text-5xl font-bold text-gold">₹2,200</span>
+                                <span class="text-xs text-alabaster/70">INR (incl. fuel &amp; driver)</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-6 border-t border-white/10 space-y-3 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-alabaster/70">Selected Sector</span>
+                                <span id="summary-route" class="font-medium text-right max-w-[60%]">Bhuntar Airport ↔ Manali</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-alabaster/70">Vehicle Class</span>
+                                <span id="summary-vehicle" class="font-medium text-gold-light">Sedan / Dzire (4 Pax)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-alabaster/70">Journey Mode</span>
+                                <span id="summary-triptype" class="font-medium">One-Way Transfer</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-alabaster/70">Scheduled Date</span>
+                                <span id="summary-date" class="font-medium">Flexible / Tomorrow</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 p-3.5 rounded-xl bg-white/5 border border-white/10 text-xs text-alabaster/80 space-y-1.5">
+                            <div class="flex items-center"><i class="fa-solid fa-check text-gold mr-2"></i> Hill-certified HP-01 / HP-58 commercial fleet</div>
+                            <div class="flex items-center"><i class="fa-solid fa-check text-gold mr-2"></i> Complimentary luggage handling &amp; snow-point guidance</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <button id="book-taxi-btn" class="w-full py-4 px-6 rounded-xl bg-gold text-alpine font-bold text-sm sm:text-base hover:bg-gold-light transition-all shadow-gold flex items-center justify-center space-x-2">
+                            <span>Book This Taxi Now</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. ADVENTURE ACTIVITIES GRID (SOLANG VALLEY & MANALI)
+         ===================================================================== -->
+    <section id="adventures" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold-dark">Solang Valley &amp; Beas River</span>
+                <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-alpine mt-2">High-Altitude Adventure Activities</h2>
+                <p class="text-slateMuted mt-3 max-w-2xl text-sm sm:text-base">
+                    Certified instructors, European-grade safety harnesses, and GoPro telemetry included on select aerial and river expeditions.
+                </p>
+            </div>
+
+            <!-- Difficulty / Type Filter -->
+            <div class="flex flex-wrap gap-2" id="adventure-filters">
+                <button data-adv-filter="all" class="adv-filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-alpine text-alabaster transition-all">All Sports (7)</button>
+                <button data-adv-filter="aerial" class="adv-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-ivory text-alpine hover:bg-gold/20 transition-all">Air &amp; Zipline</button>
+                <button data-adv-filter="snow" class="adv-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-ivory text-alpine hover:bg-gold/20 transition-all">Snow &amp; Alpine</button>
+                <button data-adv-filter="river_trail" class="adv-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-ivory text-alpine hover:bg-gold/20 transition-all">River &amp; Trails</button>
+            </div>
+        </div>
+
+        <!-- Activities Grid -->
+        <div id="adventures-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER & SOLANG VALLEY HEADQUARTERS INFO
+         ===================================================================== -->
+   <footer class="bg-alpine text-alabaster border-t border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div class="lg:col-span-2">
+                <div class="flex items-center space-x-3">
+                    <img src="ahlogo.png"
+                         alt="Adventure Holidays logo"
+                         class="h-16 w-16 rounded-full object-cover ring-2 ring-gold/40 shadow-lg">
+                    <div>
+                        <span class="font-serif-display text-2xl font-bold text-white block leading-none">Adventure Holidays</span>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-gold block mt-1">Solang Valley • Manali</span>
+                    </div>
+                </div>
+                <p class="mt-4 text-sm text-alabaster/75 max-w-md leading-relaxed">
+                    Registered with Himachal Pradesh Government <br> Department of Tourism and Civil Aviation <br>Licensed Mountain Taxi Operator <br>Certified Adventure Sports Operator since 2014.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-4 text-xs text-alabaster/80">
+                    <span class="inline-flex items-center"><i class="fa-solid fa-shield-halved text-gold mr-2"></i> HP Tourism Reg. Operator</span>
+                    <span class="inline-flex items-center"><i class="fa-solid fa-headset text-gold mr-2"></i> 24/7 Solang Ground Support</span>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-serif-display text-lg font-semibold text-gold mb-4">Quick Links</h4>
+                <ul class="space-y-2.5 text-sm text-alabaster/80">
+                    <li><a href="#packages" class="hover:text-gold transition-colors">Himalayan Tour Packages</a></li>
+                    <li><a href="#taxi" class="hover:text-gold transition-colors">Manali &amp; Airport Taxi Estimator</a></li>
+                    <li><a href="#adventures" class="hover:text-gold transition-colors">Solang Paragliding &amp; Skiing</a></li>
+                    <li><button onclick="toggleChat(true)" class="hover:text-gold transition-colors">Live AI &amp; Concierge Desk</button></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif-display text-lg font-semibold text-gold mb-4">Office Address </h4>
+                <ul class="space-y-3 text-sm text-alabaster/80">
+                    <li class="flex items-start">
+                        <i class="fa-solid fa-location-dot text-gold mt-1 mr-3"></i>
+                        <span>Village Solang P.O. Palchan,<br> Near Ropeway Base,<br> Manali, Dist. Kullu, <br>HP India - 175131</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fa-solid fa-phone text-gold mr-3"></i>
+                        <span>+91 98161 66045 (24/7)</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fa-regular fa-envelope text-gold mr-3"></i>
+                        <span>info@adventureholidaysmanali.in</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center text-xs text-alabaster/60 gap-4">
+            <p>&copy; 2026 Adventure Holidays Manali. All rights reserved.</p>
+            <p>Instant Digital Confirmations • Direct WhatsApp Concierge Integration</p>
+        </div>
+    </div>
+</footer>
+
+    <!-- =====================================================================
+         5A. FLOATING REAL-TIME INTERACTIVE CONCIERGE CHAT WIDGET
+         ===================================================================== -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+        <!-- Expandable Chat Window -->
+        <div id="chat-window" class="hidden mb-4 w-[92vw] sm:w-[400px] bg-alabaster rounded-3xl shadow-2xl border border-gold/40 overflow-hidden flex flex-col transition-all duration-300" style="max-height: 78vh;">
+            <!-- Chat Header -->
+            <div class="bg-alpine text-alabaster px-5 py-4 flex items-center justify-between border-b border-gold/30">
+                <div class="flex items-center space-x-3">
+                    <div class="relative w-10 h-10 rounded-full bg-gold/20 border border-gold flex items-center justify-center text-gold">
+                        <i class="fa-solid fa-concierge-bell"></i>
+                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-alpine"></span>
+                    </div>
+                    <div>
+                        <h3 class="font-serif-display font-bold text-base text-white leading-tight">Adventure Holidays Live Desk</h3>
+                        <p class="text-[11px] text-gold-light">Solang Concierge • Replies Instantly</p>
+                    </div>
+                </div>
+                <button onclick="toggleChat(false)" aria-label="Close Chat" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-alabaster transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Chat Messages Feed -->
+            <div id="chat-messages" class="p-4 space-y-3.5 overflow-y-auto flex-1 bg-alabaster" style="min-height: 290px; max-height: 410px;">
+                <!-- Initial Greeting populated by JS -->
+            </div>
+
+            <!-- Quick Prompt Suggestions -->
+            <div class="px-3 py-2 bg-ivory/90 border-t border-gold/15 flex gap-1.5 overflow-x-auto no-scrollbar">
+                <button onclick="sendQuickPrompt('Solang weather & snow update?')" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-gold/30 text-[11px] font-medium text-alpine hover:bg-gold-subtle transition-colors">❄️ Snow &amp; Weather</button>
+                <button onclick="sendQuickPrompt('Book Paragliding in Solang')" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-gold/30 text-[11px] font-medium text-alpine hover:bg-gold-subtle transition-colors">🪂 Book Paragliding</button>
+                <button onclick="sendQuickPrompt('Taxi fare Chandigarh to Manali')" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-gold/30 text-[11px] font-medium text-alpine hover:bg-gold-subtle transition-colors">🚕 Taxi Tariff</button>
+                <button onclick="sendQuickPrompt('Customize Honeymoon Package')" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-gold/30 text-[11px] font-medium text-alpine hover:bg-gold-subtle transition-colors">🏔️ Custom Package</button>
+            </div>
+
+            <!-- Chat Input Form -->
+            <form id="chat-form" class="p-3 bg-white border-t border-alpine/10 flex items-center gap-2">
+                <input type="text" id="chat-input" placeholder="Ask about routes, snow, rates or book..." autocomplete="off"
+                       class="flex-1 bg-alabaster rounded-xl px-3.5 py-2.5 text-sm text-alpine placeholder-slateMuted focus:outline-none focus:ring-2 focus:ring-gold/40">
+                <button type="submit" aria-label="Send Message" class="w-10 h-10 rounded-xl bg-alpine text-gold hover:bg-gold hover:text-alpine transition-colors flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-paper-plane text-sm"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Floating Trigger Button -->
+        <button id="chat-toggle-btn" onclick="toggleChat()" class="chat-pulse relative flex items-center space-x-3 bg-alpine text-alabaster pl-4 pr-5 py-3.5 rounded-full shadow-2xl border border-gold/50 hover:bg-alpine/95 transition-all group">
+            <div class="w-9 h-9 rounded-full bg-gold text-alpine flex items-center justify-center font-bold shadow-sm group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+            <div class="text-left">
+                <span class="block text-xs font-bold text-white leading-tight">Live Concierge</span>
+                <span class="block text-[10px] text-gold-light">Chat &amp; Instant Book</span>
+            </div>
+        </button>
+    </div>
+
+    <!-- =====================================================================
+         5B. REAL-TIME BOOKING DRAWER / MODAL WITH INSTANT REFERENCE & WHATSAPP
+         ===================================================================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div onclick="closeBookingModal()" class="fixed inset-0 bg-alpine/70 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Modal Container -->
+        <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
+            <div class="relative w-full max-w-xl bg-alabaster rounded-3xl shadow-2xl border border-gold/40 overflow-hidden transform transition-all">
+
+                <!-- Top Gold Accent Bar -->
+                <div class="h-1.5 w-full bg-gradient-to-r from-gold-dark via-gold to-gold-light"></div>
+
+                <!-- Header -->
+                <div class="px-6 pt-6 pb-4 border-b border-alpine/10 flex justify-between items-start">
+                    <div>
+                        <span id="modal-category-badge" class="inline-block px-3 py-1 rounded-full bg-gold-subtle text-gold-dark text-[11px] font-bold uppercase tracking-wider">Tour Package</span>
+                        <h3 id="modal-service-title" class="font-serif-display text-2xl font-bold text-alpine mt-2">Solang &amp; Rohtang Alpine Escape</h3>
+                    </div>
+                    <button onclick="closeBookingModal()" class="w-9 h-9 rounded-full bg-ivory hover:bg-gold/20 text-alpine flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- STEP 1: BOOKING CAPTURE FORM -->
+                <form id="booking-form" class="p-6 space-y-4">
+                    <!-- Pre-filled Service Summary Banner -->
+                    <div class="p-4 rounded-2xl bg-ivory border border-gold/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <div class="text-xs text-slateMuted">Selected Configuration</div>
+                            <div id="modal-service-details" class="text-sm font-semibold text-alpine mt-0.5">4 Days / 3 Nights • Luxury Boutique Stay &amp; Private Cab</div>
+                        </div>
+                        <div class="sm:text-right">
+                            <div class="text-xs text-slateMuted">Estimated Tariff</div>
+                            <div id="modal-service-price" class="font-serif-display text-xl font-bold text-gold-dark">₹18,500</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="guest-name" class="block text-xs font-bold uppercase tracking-wider text-alpine mb-1.5">Full Name *</label>
+                            <input type="text" id="guest-name" required placeholder="e.g., Aarav Sharma"
+                                   class="w-full rounded-xl border border-alpine/20 bg-white px-3.5 py-2.5 text-sm text-alpine focus:border-gold focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label for="guest-whatsapp" class="block text-xs font-bold uppercase tracking-wider text-alpine mb-1.5">WhatsApp Number *</label>
+                            <input type="tel" id="guest-whatsapp" required placeholder="+91 98765 43210"
+                                   class="w-full rounded-xl border border-alpine/20 bg-white px-3.5 py-2.5 text-sm text-alpine focus:border-gold focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="guest-date" class="block text-xs font-bold uppercase tracking-wider text-alpine mb-1.5">Preferred Travel Date *</label>
+                            <input type="date" id="guest-date" required
+                                   class="w-full rounded-xl border border-alpine/20 bg-white px-3.5 py-2.5 text-sm text-alpine focus:border-gold focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label for="guest-count" class="block text-xs font-bold uppercase tracking-wider text-alpine mb-1.5">Number of Guests *</label>
+                            <select id="guest-count" class="w-full rounded-xl border border-alpine/20 bg-white px-3.5 py-2.5 text-sm text-alpine focus:border-gold focus:outline-none">
+                                <option value="1 Guest">1 Solo Explorer</option>
+                                <option value="2 Guests" selected>2 Guests (Couple / Duo)</option>
+                                <option value="3-4 Guests">3–4 Guests (Family / Small Group)</option>
+                                <option value="5-8 Guests">5–8 Guests (Group)</option>
+                                <option value="9+ Guests">9+ Guests (Large Expedition)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="guest-notes" class="block text-xs font-bold uppercase tracking-wider text-alpine mb-1.5">Special Requests / Pickup Point (Optional)</label>
+                        <textarea id="guest-notes" rows="2" placeholder="Hotel pickup in Manali, snow gear sizing, honeymoon room decor, or custom itinerary notes..."
+                                  class="w-full rounded-xl border border-alpine/20 bg-white px-3.5 py-2 text-sm text-alpine focus:border-gold focus:outline-none"></textarea>
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                        <button type="submit" class="flex-1 py-3.5 px-6 rounded-xl bg-alpine text-alabaster font-semibold text-sm hover:bg-gold hover:text-alpine transition-all shadow-md flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-check-circle text-gold group-hover:text-alpine"></i>
+                            <span>Confirm &amp; Generate Booking ID</span>
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-center text-slateMuted">No advance payment required online. Instant priority slot lock at our Solang Valley desk.</p>
+                </form>
+
+                <!-- STEP 2: LIVE CONFIRMATION & WHATSAPP DISPATCH -->
+                <div id="booking-confirmation" class="hidden p-6 space-y-5">
+                    <div class="text-center py-3">
+                        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-2xl shadow-sm">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h4 class="font-serif-display text-2xl font-bold text-alpine mt-3">Reservation Slot Locked!</h4>
+                        <p class="text-xs text-slateMuted mt-1">Your live reference voucher has been generated by Adventure Holidays Solang Desk.</p>
+                    </div>
+
+                    <!-- Digital Voucher Card -->
+                    <div class="bg-white rounded-2xl border border-gold/40 p-5 shadow-sm space-y-3">
+                        <div class="flex justify-between items-center border-b border-dashed border-alpine/15 pb-3">
+                            <div>
+                                <span class="text-[10px] uppercase tracking-widest text-slateMuted block">Booking Reference ID</span>
+                                <span id="conf-ref-id" class="font-mono text-lg font-bold text-gold-dark">AH-2026-8492</span>
+                            </div>
+                            <button onclick="copyBookingSummary()" id="copy-btn" class="px-3 py-1.5 rounded-lg bg-ivory hover:bg-gold/20 text-alpine text-xs font-semibold transition-colors inline-flex items-center">
+                                <i class="fa-regular fa-copy mr-1.5"></i> <span id="copy-btn-text">Copy Voucher</span>
+                            </button>
+                        </div>
+
+                        <div id="conf-summary-box" class="text-xs space-y-2 text-alpine">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Primary Action: Send via WhatsApp -->
+                    <div class="space-y-2.5">
+                        <a id="whatsapp-dispatch-btn" href="#" target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3.5 px-6 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Send Confirmation via WhatsApp</span>
+                        </a>
+                        <button onclick="closeBookingModal()" class="w-full py-2.5 rounded-xl bg-ivory hover:bg-alpine/10 text-alpine text-xs font-semibold transition-colors">
+                            Done &amp; Return to Adventure Holidays
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Subtle Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-5 left-5 z-50 hidden bg-alpine text-alabaster px-4 py-3 rounded-xl shadow-xl border border-gold/40 text-xs font-medium flex items-center space-x-2.5">
+        <i class="fa-solid fa-circle-check text-gold"></i>
+        <span id="toast-message">Booking summary copied to clipboard!</span>
+    </div>
+
+    <!-- Application Logic -->
+    <script src="script.js"></script>
+</body>
+</html>

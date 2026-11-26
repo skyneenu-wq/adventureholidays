@@ -1,0 +1,64 @@
+/* =====================================================================
+   ADVENTURE HOLIDAYS — SOLANG VALLEY, MANALI
+   Custom Stylesheet (Tailwind utilities handle the rest of the design)
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. BASE / GLOBAL
+   --------------------------------------------------------------------- */
+body {
+    background-color: #FAF8F5;
+    color: #1E293B;
+    font-family: 'Jost', sans-serif;
+    overflow-x: hidden;
+}
+/* Serif display helper (mirrors the Playfair Display stack) */
+.font-serif-display {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+}
+/* ---------------------------------------------------------------------
+   2. GLASSMORPHISM NAVIGATION
+   --------------------------------------------------------------------- */
+.nav-glass {
+    background: rgb(5, 1, 17);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* ---------------------------------------------------------------------
+   3. HERO GRADIENT OVERLAY
+   --------------------------------------------------------------------- */
+.hero-overlay {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.45) 0%, rgba(15, 23, 42, 0.35) 50%, rgba(250, 248, 245, 1) 100%);
+}
+
+/* ---------------------------------------------------------------------
+   4. CONCIERGE CHAT PULSE ANIMATION
+   --------------------------------------------------------------------- */
+@keyframes pulse-ring {
+    0%   { transform: scale(0.95); opacity: 0.7; }
+    70%  { transform: scale(1.25); opacity: 0; }
+    100% { transform: scale(1.25); opacity: 0; }
+}
+
+.chat-pulse::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 2px solid #C5A059;
+    animation: pulse-ring 2.2s infinite;
+}
+
+/* ---------------------------------------------------------------------
+   5. UTILITIES
+   --------------------------------------------------------------------- */
+/* Hide scrollbars cleanly where needed (quick-prompt strip) */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
