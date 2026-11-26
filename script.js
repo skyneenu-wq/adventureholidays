@@ -190,7 +190,7 @@ const adventureActivities = [
         difficulty: 'Easy–Moderate • Scenic',
         price: '₹1,500',
         icon: 'fa-person-hiking',
-        image: 'jogini.jfif',
+        image: 'Jogini.jfif',
         desc: 'Curated half-day alpine meadow hike with packed organic picnic lunch and naturalists. Jogini Water fall is one of the kind where u can walk behind it'
     },
     {
