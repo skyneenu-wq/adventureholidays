@@ -620,21 +620,26 @@
                     </div>
 
                     <!-- Primary Action: Send via WhatsApp -->
+                                        <!-- Primary Action: Send via WhatsApp -->
                     <div class="space-y-2.5">
-                        <a id="whatsapp-dispatch-btn" href="#" target="_blank" rel="noopener noreferrer"
+                        <!-- Button 1: Send to Admin (You) -->
+                        <a id="whatsapp-admin-btn" href="#" target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3.5 px-6 rounded-xl bg-alpine hover:bg-alpine/90 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-headset text-gold"></i>
+                            <span>Send Booking to Admin (Confirm)</span>
+                        </a>
+
+                        <!-- Button 2: Send to Client -->
+                        <a id="whatsapp-client-btn" href="#" target="_blank" rel="noopener noreferrer"
                            class="w-full py-3.5 px-6 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center space-x-2">
                             <i class="fa-brands fa-whatsapp text-xl"></i>
-                            <span>Send Confirmation via WhatsApp</span>
+                            <span>Send Voucher to Client (Receipt)</span>
                         </a>
+                        
                         <button onclick="closeBookingModal()" class="w-full py-2.5 rounded-xl bg-ivory hover:bg-alpine/10 text-alpine text-xs font-semibold transition-colors">
                             Done &amp; Return to Adventure Holidays
                         </button>
                     </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
 
     <!-- Subtle Toast Notification -->
     <div id="toast-notification" class="fixed bottom-5 left-5 z-50 hidden bg-alpine text-alabaster px-4 py-3 rounded-xl shadow-xl border border-gold/40 text-xs font-medium flex items-center space-x-2.5">

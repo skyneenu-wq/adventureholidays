@@ -485,10 +485,23 @@ document.getElementById('booking-form').addEventListener('submit', (e) => {
     state.lastGeneratedVoucherText = voucherText;
 
     // Configure Direct WhatsApp Dispatch Link
-    const agencyWhatsApp = '919816166045';
-    const waUrl = `https://wa.me/${agencyWhatsApp}?text=${encodeURIComponent(voucherText)}`;
-    document.getElementById('whatsapp-dispatch-btn').href = waUrl;
+               // 1. Format the client's number (removes spaces/+, adds 91 if missing)
+            let clientPhone = whatsapp.replace(/\D/g, ''); 
+            if (clientPhone.length === 10) {
+                clientPhone = '91' + clientPhone;
+            }
 
+            // 2. Create the encoded message
+            const encodedMessage = encodeURIComponent(voucherText);
+            const agencyWhatsApp = '919816166045'; // YOUR NUMBER
+
+            // 3. Set Link for Admin (YOU receive the booking)
+            const waAdminUrl = `https://wa.me/${agencyWhatsApp}?text=${encodedMessage}`;
+            document.getElementById('whatsapp-admin-btn').href = waAdminUrl;
+
+            // 4. Set Link for Client (THEY receive the receipt)
+            const waClientUrl = `https://wa.me/${clientPhone}?text=${encodedMessage}`;
+            document.getElementById('whatsapp-client-btn').href = waClientUrl;
     // Switch to Confirmation Screen
     document.getElementById('booking-form').classList.add('hidden');
     document.getElementById('booking-confirmation').classList.remove('hidden');
