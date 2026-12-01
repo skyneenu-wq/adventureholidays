@@ -274,7 +274,7 @@ function renderPackages(filter = 'all') {
                     price: '${pkg.price}',
                     details: '${pkg.duration} • ${pkg.highlights[0].replace(/'/g, "\\'")}'
                 })" class="px-4 py-2.5 rounded-xl bg-alpine text-alabaster text-xs font-semibold hover:bg-gold hover:text-alpine transition-all shadow-sm">
-                    Book Package
+                    Enquire Now
                 </button>
             </div>
         </article>
@@ -322,7 +322,7 @@ function renderAdventures(filter = 'all') {
                     price: '${act.price}',
                     details: '${act.location} • ${act.duration}'
                 })" class="px-4 py-2 rounded-xl bg-gold-subtle text-alpine border border-gold/40 hover:bg-gold hover:text-alpine text-xs font-bold transition-all">
-                    Book Slot
+                    Enquire Now
                 </button>
             </div>
         </div>
